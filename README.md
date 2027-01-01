@@ -43,3 +43,4 @@ Prices, travel times and reviews are examples. Opening hours and prices are not 
 - Photos: Creative Commons (CC BY and CC BY-SA). The photographer, licence and source of each one are in `src/data.js` and on the site under "Photo credits".
 - Maps: © OpenStreetMap contributors, through Overture Maps. Relief from Mapzen terrain tiles.
 - Fonts: Playfair Display and Hanken Grotesk, SIL Open Font License.
+- The ChatGPT and Claude logos belong to OpenAI and Anthropic. They only name the account a button connects.

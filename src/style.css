@@ -9,7 +9,7 @@ button,summary{cursor:pointer;font-family:inherit;color:inherit}
 .s{font-size:14px;color:var(--soft)}.lead{font-size:18px;color:var(--soft);max-width:46ch}
 .btn{min-height:48px;padding:0 22px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:16px;font-weight:500;transition:background .18s ease-out}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}a.btn,a.btn:hover{color:#fff}
-.btn:hover{background:var(--ink-hover)}.btn:active{transform:translateY(1px)}
+.btn:hover{background:var(--ink-hover)}.btn.line{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ink)}.btn.line:hover{background:rgb(29 30 18/.07)}.btn.line svg{flex:none}.pair .btn.line{padding:0 8px;white-space:nowrap}.btn:active{transform:translateY(1px)}
 .btn:disabled{background:var(--mist);color:var(--soft);border-color:var(--line);cursor:not-allowed;transform:none}
 
 .hero{position:relative;height:820px;color:#fff}
@@ -153,3 +153,4 @@ section{padding-top:72px}.head{display:grid;gap:12px;margin-bottom:24px}.places{
 
 .ask{padding-top:12px}.idea{flex:0 0 148px;min-height:96px;padding:12px 14px;font-size:15px}.bar input{height:56px;padding:0 60px 0 20px}.send{top:6px;right:6px}.ask .dots i{width:18px}.ask .un,.ask .say{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:359px){.pair{grid-template-columns:1fr}}
