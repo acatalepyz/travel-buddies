@@ -2,6 +2,8 @@
 
 A travel website for Indonesia. You pick a place, the number of days and a budget, and get a plan for each day. Then you can ask an AI to change it, through [AI Connect](https://github.com/tensorpass/aiconnect) by TensorPass.
 
+Live site: https://acatalepyz.github.io/travel-buddies/
+
 This is a portfolio project, not a real travel service.
 
 ## How it uses AI Connect
@@ -20,17 +22,17 @@ npm install
 npm run dev
 ```
 
-Without a site key the site runs as a scripted demo: the answers are written in advance, and no AI is called.
+`npm run dev` has no site key, so it runs as a scripted demo: the answers are written in advance, and no AI is called.
 
-For real answers, make a site key at [plan.tensorpass.app/sites](https://plan.tensorpass.app/sites), copy `.env.example` to `.env.local` and put the key there. A site key is public by design, because it works only on its own domain and on localhost.
+For real answers, make a site key at [plan.tensorpass.app/sites](https://plan.tensorpass.app/sites), copy `.env.example` to `.env.local` and put the key there. The key of the live site is in `.env.production`. A site key is public by design, because it works only on its own domain and on localhost.
 
 ## Put it online
 
 `.github/workflows/pages.yml` builds the site and puts it on GitHub Pages.
 
 1. In Settings, Pages, choose "GitHub Actions" as the source.
-2. In Settings, Secrets and variables, Actions, Variables, add `VITE_TENSORPASS_SITE_KEY`.
-3. Run the workflow again.
+2. Put the site key of your own domain in `.env.production`.
+3. Push to `main`.
 
 ## What is not real
 
