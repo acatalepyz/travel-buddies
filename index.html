@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Buddies</title>
+<meta name="description" content="Plan a trip in Indonesia day by day, then ask the AI for a change. Built with AI Connect.">
+</head>
+<body>
+<div id="v-home">
+<div class="hero"><div class="pic"><img src="ph/hero.webp" width="1024" height="678" alt="" fetchpriority="high"></div>
+<header><span class="name">Travel Buddies</span><nav aria-label="Main"><a href="#places">Places</a><a href="#sample-trip">See a 3-day trip</a></nav></header>
+<div class="txt"><h1>Name a place. Get your days.</h1><p>Tell us how long you have and what you can spend. You get a plan for each day, and you can change it.</p></div></div>
+<main>
+<form class="plan" id="f" novalidate aria-label="Plan a trip">
+<p class="picked" id="picked" role="status"></p><div class="row">
+<div class="field"><label class="lab" for="to">Destination</label><input id="to" list="opts" autocomplete="off" placeholder="Type a place or pick one below" aria-describedby="toE"><datalist id="opts"></datalist><p class="err" id="toE" role="alert"></p></div>
+<div class="field"><span class="lab" id="dl">Days</span><div class="step" role="group" aria-labelledby="dl"><button type="button" id="less" aria-label="One day less">−</button><output id="days" aria-live="polite">3</output><button type="button" id="more" aria-label="One day more">+</button></div></div>
+<div class="field"><label class="lab" for="bud">Budget per person</label><div class="money"><span aria-hidden="true">Rp</span><input id="bud" inputmode="numeric" autocomplete="off" aria-describedby="budE"></div><p class="err" id="budE" role="alert"></p></div>
+<button class="btn" id="go">Plan my trip</button></div>
+<p class="under">Planning is free. Change the place, days or budget as often as you like.</p>
+</form>
+<section id="places"><div class="head"><div><h2>Four places to start with</h2><p class="lead">Pick one and it goes straight into your plan.</p></div></div><div class="places" id="cards"></div></section>
+<section class="trip" id="sample-trip"><div class="head"><div><h2>Three days in Yogyakarta</h2><p class="lead">A finished trip, one card per day.</p></div><button type="button" class="btn" id="use" style="flex:none">Try this trip</button></div><ol class="days" id="sd" tabindex="0" aria-label="Three days in Yogyakarta, day by day"></ol>
+<div class="try"><div class="l"><h3>Don't like something? Ask for a change.</h3><p>Try one on the trip above. On your own trip, you can ask the AI in your own words.</p><div class="chips"><button type="button" class="btn" data-try="cut">Make day 2 cheaper</button></div></div>
+<div class="uses"><div><h4>Uses a free AI answer</h4><ul><li>Only a request you send to the AI on your trip page</li></ul></div><div><h4>Always free</h4><ul><li>Planning trips to as many places as you like, and changing the place, days or budget</li></ul></div><button type="button" class="link" data-faq>Questions about the AI</button></div></div></section>
+<section class="know" aria-labelledby="kt"><div class="trio" id="kp"></div><div class="t"><div><h2 id="kt"></h2><p class="lead" id="kd"></p></div><dl class="facts" id="facts"></dl></div></section>
+<div style="height:88px"></div>
+</main>
+<footer><div class="f s"><span>Travel Buddies</span><span>A design project. Prices, travel times and reviews are examples. <button type="button" class="link" data-credits>Photo credits</button><button type="button" class="link" id="reset">Reset demo</button></span></div></footer>
+</div>
+<div id="v-trip" hidden>
+<header class="th"><a class="name" href="#home">Travel Buddies</a><span id="acct"></span><a class="btn plan-new" href="#home">Plan another trip</a></header>
+<main id="tm"></main></div>
+<div class="vh" id="live" role="status"></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dl" id="dc"></div></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
