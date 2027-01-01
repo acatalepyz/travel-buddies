@@ -4,6 +4,8 @@ A travel website for Indonesia. You pick a place, the number of days and a budge
 
 Live site: https://acatalepyz.github.io/travel-buddies/
 
+Case study, with the problems found and the design decisions: https://acatalepyz.github.io/travel-buddies/case-study/
+
 This is a portfolio project, not a real travel service.
 
 ## How it uses AI Connect

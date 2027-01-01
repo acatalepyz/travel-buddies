@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: Travel Buddies</title>
+<meta name="description" content="How I designed the moment a visitor is asked to connect an AI account. A product design case study with AI Connect.">
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--paper:#FAFAFA;--mist:#EEF0EC;--line:#D5D8D3;--ink:#1D1E12;--soft:#585C52;--lake:#2A5580;--g:max(24px,calc((100vw - 1080px)/2))}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:60px;max-width:17ch}h2{font-size:38px;max-width:22ch}h3{font-size:25px}
+p{max-width:62ch}p+p{margin-top:14px}
+img{display:block;width:100%;height:auto}
+a{color:var(--lake);font-weight:500;text-underline-offset:4px}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--lake);outline-offset:3px;border-radius:4px}
+header{padding:28px var(--g) 0;font:700 22px "Playfair Display",Georgia,serif}header a{color:var(--ink);text-decoration:none;font-weight:700;display:inline-block;padding:8px 0}
+main{padding:0 var(--g)}
+.top{padding:56px 0 44px}.top p{font-size:21px;margin-top:22px}
+.go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px}
+.btn{background:var(--ink);color:#fff;border-radius:8px;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;text-decoration:none}.btn:hover{background:#34362A;color:#fff}
+.go a:not(.btn){min-height:44px;display:inline-flex;align-items:center}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+section{padding-top:96px}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;padding-top:40px}.role h2{font-size:25px;margin-bottom:8px}
+.step h2+p{margin-top:18px}
+.pair{display:grid;gap:28px;margin:32px 0 28px;align-items:start}
+.two{grid-template-columns:1fr 1fr;max-width:840px}.wide{grid-template-columns:1.1fr 1fr}
+figcaption{margin-bottom:10px;font-size:16px;color:var(--soft)}figcaption b{color:var(--ink);font-weight:600}
+.did{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}.did h3{font-size:21px;margin-bottom:6px}
+.more{display:grid;gap:44px}.more h3{margin-bottom:8px}
+ul{padding-left:20px;max-width:62ch}li+li{margin-top:10px}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:56px}.end h2{font-size:30px;margin-bottom:16px}
+footer{margin-top:96px;background:var(--ink);color:#fff;padding:36px var(--g);font-size:16px}footer a{color:#fff;display:inline-block;padding:10px 0;margin-right:24px}footer a:hover{color:#fff;text-decoration-thickness:2px}
+@media(max-width:760px){body{font-size:17px}h1{font-size:40px}h2{font-size:30px}.top{padding:32px 0}.top p{font-size:18px}section{padding-top:68px}.role,.did,.end,.wide{grid-template-columns:1fr}.end{gap:52px}.two{gap:12px}}
+@media(max-width:520px){.two{grid-template-columns:1fr;gap:28px}}
+</style>
+</head>
+<body>
+<header><a href="../">Travel Buddies</a></header>
+<main>
+<div class="top">
+<h1>Answer the doubt before asking for an account</h1>
+<p>AI Connect lets a website use the visitor's own AI account. I built a travel site with it, to work on one moment: the free answers are gone, and the visitor is asked to connect.</p>
+<div class="go"><a class="btn" href="../">Try Travel Buddies</a><a href="https://github.com/acatalepyz/travel-buddies">See the code on GitHub</a></div>
+</div>
+<img class="shot" src="suggestion.webp" width="1920" height="1200" fetchpriority="high" alt="Travel Buddies trip page. The AI suggests another plan for day 2, with the buttons Use this plan and Keep my current plan.">
+
+<div class="role">
+<div><h2>Where it started</h2><p>On 30 December 2026 I used the chat on tensorpass.app as a first-time visitor, in Safari on a Mac. I kept asking until the free answers ran out, and took screenshots of where I got stuck.</p></div>
+<div><h2>What I did</h2><p>I tested the flow, chose the problems, and made the product and design decisions. Claude helped me with research, copy and code.</p></div>
+</div>
+
+<section class="step">
+<h2>The question that stops people also stopped working</h2>
+<p>Before I connect an account, I want to know who pays. The chat suggests that exact question, but once my free answers were gone, clicking it only showed the account card again.</p>
+<div class="pair two">
+<figure><figcaption><b>TensorPass chat.</b> I asked, and got no answer</figcaption><img class="shot" loading="lazy" src="before-question.webp" width="828" height="1376" alt="TensorPass chat. Under the question Who pays for the AI, there is only a card that says to choose an account."></figure>
+<figure><figcaption><b>Travel Buddies.</b> The answer comes first</figcaption><img class="shot" loading="lazy" src="after-question.webp" width="894" height="1480" alt="Travel Buddies chat with no free answers left. Who pays for the AI is answered in full, above the account options."></figure>
+</div>
+<div class="did"><div><h3>Decision</h3><p>Questions about cost, passwords and buying have written answers. They never use a free answer, so they still work when none are left.</p></div><div><h3>Trade-off</h3><p>Someone has to keep the written answers correct when prices or rules change.</p></div></div>
+</section>
+
+<section class="step">
+<h2>The account options did not say what I would get</h2>
+<p>Two options carry the tag "Extension", with no word on what it is for. I thought AI Wallet was something I had to buy.</p>
+<div class="pair two">
+<figure><figcaption><b>TensorPass chat.</b> Four options and a tag</figcaption><img class="shot" loading="lazy" src="before-limit.webp" width="830" height="1498" alt="TensorPass chat. Options to continue with TensorPass, ChatGPT, Claude and OpenRouter. ChatGPT and Claude are tagged Extension."></figure>
+<figure><figcaption><b>Travel Buddies.</b> What you get, and a way out</figcaption><img class="shot" loading="lazy" src="after-limit.webp" width="894" height="1480" alt="Travel Buddies chat. TensorPass gives 5 free answers a week. ChatGPT and Claude use the plan you already have. A link lets you change place or days for free."></figure>
+</div>
+<div class="did"><div><h3>Decision</h3><p>The card first says that the plan is saved. TensorPass is the main button, because it needs no install. ChatGPT and Claude sit next to each other, with "Uses the plan you already have". People who do not want an account can keep planning.</p></div><div><h3>Trade-off</h3><p>I left out OpenRouter and the other providers. People who use those cannot connect them here.</p></div></div>
+</section>
+
+<section class="step">
+<h2>In Safari on a Mac, the Claude option led nowhere</h2>
+<p>"Continue with Claude" opened a page whose main button is for iPhone and iPad. That the Mac app was still in review, and that Chrome would work, was in the small text below it.</p>
+<div class="pair wide">
+<figure><figcaption><b>TensorPass.</b> The main button is for another device</figcaption><img class="shot" loading="lazy" src="before-safari.webp" width="1300" height="1220" alt="AI Wallet page on a Mac. The main button says Get the iPhone and iPad app. Small text below lists other browsers."></figure>
+<figure><figcaption><b>Travel Buddies.</b> It says so, and what to do</figcaption><img class="shot" loading="lazy" src="after-safari.webp" width="944" height="656" alt="Pop-up Connect Claude. AI Wallet is not ready for Safari on Mac yet. Open this page in Chrome or Firefox, or use TensorPass here."></figure>
+</div>
+<div class="did"><div><h3>Decision</h3><p>The site checks the browser. On Safari for Mac it says that the extension is not ready yet, and names two things that do work.</p></div><div><h3>Trade-off</h3><p>The message has to be removed once the Mac app is out.</p></div></div>
+</section>
+
+<section>
+<h2>Two rules for the rest of the site</h2>
+<div class="did more" style="padding-top:28px">
+<div><h3>Planning never uses a free answer</h3><p>Choosing a place is browsing. Running out of answers before you have asked anything feels unfair, so only a question to the AI counts. The cost: the ready-made plans cover four places.</p></div>
+<div><h3>The AI suggests, the visitor decides</h3><p>A day changes only after "Use this plan". My first version changed it right away and offered Undo. Asking first takes one more click, but nobody has to repair their plan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>What I changed after using it myself</h2>
+<ul style="margin-top:24px">
+<li>The first home page looked like a finance dashboard. I replaced it with a travel site that starts with a place, a number of days and a budget.</li>
+<li>With the real AI connected, new stops had no photo, because the AI writes names in its own way. Each stop now shows a photo, and a label says when it is of another place.</li>
+<li>ChatGPT and Claude were hidden behind "Connect an account". I did not notice them myself, so they now show in the chat.</li>
+</ul>
+</section>
+
+<section class="end">
+<div><h2>How I would measure it</h2><ul>
+<li>How many people connect an account after the free answers run out</li>
+<li>How many of them opened a written answer first</li>
+<li>How many suggestions are accepted</li>
+</ul></div>
+<div><h2>What is not proven yet</h2><ul>
+<li>I am the only person who has tested it. Next, I would watch five first-time visitors reach the limit.</li>
+<li>I have signed in with TensorPass on the live site, but not yet connected ChatGPT or Claude there.</li>
+<li>Prices, travel times and reviews on the site are examples.</li>
+</ul></div>
+</section>
+</main>
+<footer><a href="../">Try Travel Buddies</a><a href="https://github.com/acatalepyz/travel-buddies">Code on GitHub</a></footer>
+</body>
+</html>
