@@ -93,7 +93,7 @@ export function readProposal(args, days) {
 }
 
 /** Sends one question. Resolves to { text, proposal }, and rejects with an error that `failure` explains. */
-export async function ask({ question, trip, history, onText }) {
+export async function ask({ question, trip, places, history, onText }) {
   const connection = answeringState(await client.settledState())
   if (!connection) throw Object.assign(new Error('No AI answers this page'), { code: 'free_used' })
   let proposal = null
@@ -110,7 +110,7 @@ export async function ask({ question, trip, history, onText }) {
   const past = history.slice(-TURNS).flatMap(m => [{ role: 'user', content: m.q }, { role: 'assistant', content: m.a }])
   const added = await runConversation({
     session: connection.session,
-    messages: [{ role: 'system', content: `${RULES}\n\nThe trip now:\n${JSON.stringify(trip)}` }, ...past, { role: 'user', content: question }],
+    messages: [{ role: 'system', content: `${RULES}\nWhen you pick one of these places, write its name exactly like this: ${places.join(', ')}. Other real places are welcome too.\n\nThe trip now:\n${JSON.stringify(trip)}` }, ...past, { role: 'user', content: question }],
     tools,
     maxSteps: 4,
     signal: AbortSignal.timeout(ANSWER_MS),

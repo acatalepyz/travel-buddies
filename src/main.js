@@ -1,5 +1,5 @@
 import './style.css'
-import {P,MN,X,PX,GAL,NOTE,STOP,CARD,FAQ,LOC,AREA,FIND,REV} from './data.js'
+import {P,MN,X,PX,GAL,NOTE,STOP,KIND,LIKE,CAP,CARD,FAQ,LOC,AREA,FIND,REV} from './data.js'
 import * as live from './live.js'
 
 const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -33,7 +33,14 @@ const costTxt=c=>c<0?'Included':c?rp(c):'Free',stopTxt=(t,i,n)=>KNOWN.has(n)||ME
 // Home day cards: days that have a photo. The others show a piece of the map.
 const PH={yog:['malioboro','yog-prambanan'],ubu:[,,'ubu-lake'],bro:[,'crater'],baj:[,'baj-main']};
 const part=h=>{const k=+h.slice(0,2);return k<6?'Before sunrise':k<11?'Morning':k<14?'Midday':k<17?'Afternoon':'Evening'};
-const tripDays=t=>daysOf(t).slice(0,t.n).map((d,i)=>`<article class="day" aria-labelledby="d${i}"><div class="dh3"><h2 id="d${i}">Day ${i+1}: ${d[0]}</h2><span class="dcost">About <b>${rp(cost(t,i))}</b> / person</span></div>${chg(t,i)}<ol class="slots">${d.slice(1).map((s,j)=>{const k=STOP[s[1]],h=later(s[0],t.late[i]);return `<li><p class="tm"><b>${part(h)}</b> <time>${h}</time></p><div class="stop${k?'':' no'}">${k?`<div class="pic">${pic(k)}${NOTE[s[1]]?`<span>Photo: ${NOTE[s[1]]}</span>`:""}</div>`:''}<div class="tx"><h3>${s[1]}</h3><p class="s">${s[2]}</p><p class="un"><span>${stopTxt(t,i,s[1])}</span>${gmap(t,d,j)}</p></div></div></li>`}).join('')}</ol></article>`).join('');
+// The photo of every stop, as [photo, what it shows when that is not the stop itself]. No photo repeats while there are others.
+const DISH=/lunch|dinner|breakfast|brunch|food|seafood|warung|resto|caf[eé]|coffee|kopi|ujung/i;
+const ownPhoto=n=>{if(STOP[n])return[STOP[n],NOTE[n]||''];const l=n.toLowerCase(),k=DISH.test(n)?'':Object.keys(STOP).find(x=>!DISH.test(x)&&l.includes(x.toLowerCase()));return k?[STOP[k],CAP[STOP[k]]||'']:null};
+const shots=t=>{const d=daysOf(t).slice(0,t.n).map(x=>x.slice(1)),out=d.map(x=>x.map(s=>ownPhoto(s[1]))),used=new Set(out.flat().filter(Boolean).map(x=>x[0])),L=LIKE[t.id];
+ d.forEach((x,i)=>x.forEach((s,j)=>{if(out[i][j])return;const n=s[1],f=DISH.test(n),kind=KIND.find(k=>k[1].test(n)&&L[k[0]]),
+  l=f?[...(/seafood|fish|ikan/i.test(n+s[2])?['ikan']:[]),...L.meal]:[...(kind?L[kind[0]]:[]),...L.any];
+  const k=f&&l[0]==='ikan'?'ikan':l.find(y=>!used.has(y))||l[0];used.add(k);out[i][j]=[k,CAP[k]]}));return out};
+const tripDays=(t,sh=shots(t))=>daysOf(t).slice(0,t.n).map((d,i)=>`<article class="day" aria-labelledby="d${i}"><div class="dh3"><h2 id="d${i}">Day ${i+1}: ${d[0]}</h2><span class="dcost">About <b>${rp(cost(t,i))}</b> / person</span></div>${chg(t,i)}<ol class="slots">${d.slice(1).map((s,j)=>{const [k,c]=sh[i][j],h=later(s[0],t.late[i]);return `<li><p class="tm"><b>${part(h)}</b> <time>${h}</time></p><div class="stop"><div class="pic">${pic(k)}${c?`<span>Photo: ${c}</span>`:''}</div><div class="tx"><h3>${s[1]}</h3><p class="s">${s[2]}</p><p class="un"><span>${stopTxt(t,i,s[1])}</span>${gmap(t,d,j)}</p></div></div></li>`}).join('')}</ol></article>`).join('');
 
 /* Home */
 $('opts').innerHTML=P.map(p=>`<option value="${p.n}">`).join('');
@@ -92,7 +99,7 @@ const msg=(m,i,a)=>{const end=i===a.length-1;return `<li>${m.q?`<p class="me"><s
 const freeQ=()=>{const m=log(),seen=m.map(x=>x.a),l=FAQ.map((f,i)=>[f[0],i]).filter(f=>!seen.includes(FAQ[f[1]][1])).slice(0,3);return l.length&&!wait&&(!can()||m.every(x=>FAQ.some(f=>f[1]===x.a)))?`<div class="fq" role="group" aria-labelledby="fql"><p class="s" id="fql">Free to ask, no answer used</p><div>${l.map(f=>`<button type="button" class="fb" data-free="${f[1]}">${f[0]}</button>`).join('')}</div></div>`:''};
 const OUT={free_busy:'The free answers are paused',free_refused:'Free answers are not available here'};
 const outTitle=()=>(L&&OUT[L.ended])||(L&&!L.ended?'Connect an account to ask the AI':'You have used your free answers');
-const outBox=()=>`<section class="out" aria-labelledby="oth"><h3 id="oth">${outTitle()}</h3><p>Your plan is saved. To keep asking the AI, connect an account. TensorPass gives you 5 free answers a week.</p><button type="button" class="btn" data-conn>Connect an account</button><p>Or carry on without the AI. Changing the place or days is always free.</p><button type="button" class="btn" data-edit>Change place or days</button></section>`;
+const outBox=()=>`<section class="out" aria-labelledby="oth"><h3 id="oth">${outTitle()}</h3><p>Your plan is saved. Pick an account to keep asking the AI.</p><div class="way"><button type="button" class="btn" data-acct="TensorPass">Continue with TensorPass</button><p class="s">5 free answers a week</p></div><div class="way"><div class="pair"><button type="button" class="btn" data-ext="ChatGPT">Use ChatGPT</button><button type="button" class="btn" data-ext="Claude">Use Claude</button></div><p class="s">Uses the plan you already have</p></div><p>Changing the place or days is always free. <button type="button" class="link" data-edit>Change place or days</button></p></section>`;
 const talkHtml=()=>{const a=[...log(),...(wait?[wait]:[])],none=!can()&&!wait;return `<div class="ah"><h2 id="ahh">Ask about this trip</h2><button type="button" class="x" data-hush aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.500 4.500l11 11M15.500 4.500l-11 11"/></svg></button></div><div class="log" id="log" tabindex="0" role="region" aria-labelledby="ahh">${a.length?`<ol>${a.map(msg).join('')}</ol>`:none?'':`<p class="s">Ask for a change or a tip. Nothing in your plan changes until you say yes.</p>${ideas(st.trip)}`}${none?outBox():''}${freeQ()}</div>`};
 const barHtml=n=>{const see=`<button type="button" class="link" data-talk>${n?'See conversation':'Ask a free question'}</button>`;return !can()?`<div class="peek"><p class="s">${outTitle()}. Your plan is saved.</p>${see}<button type="button" class="btn" data-conn>Connect an account</button></div>`:n?`<div class="peek"><p class="s">${esc(log()[n-1].er||log()[n-1].a)}</p>${see}</div>`:ideas(st.trip)};
 // On a phone the keyboard would cover the answer, so the focus goes to the conversation there.
@@ -167,7 +174,7 @@ async function askLive(q){
  const onText=d=>{text=d===null?'':text+d;const e=document.querySelector('#log>ol>li:last-child .re p');if(e)e.textContent=text||wait.w};
  const end=m=>{busy=0;wait=null;if(m)tell({q,...m});save();show()};
  try{
-  const a=await live.ask({question:q,trip:tripFor(t),history:log().filter(m=>m.q&&m.a),onText});
+  const a=await live.ask({question:q,trip:tripFor(t),places:Object.keys(STOP).filter(n=>!DISH.test(n)&&P1(t.id).d.some(d=>d.some(s=>s[1]===n))),history:log().filter(m=>m.q&&m.a),onText});
   syncLive();
   const fx=!free||st.acct?'':st.left===0?'That was your last free answer.':st.left===before&&before!==null?'':'Used 1 free answer.';
   if(a.proposal)end({a:a.text||`Here is another plan for day ${a.proposal.day}.`,fx,...propose(withDay(t,a.proposal))});
@@ -179,7 +186,7 @@ async function askLive(q){
   else if(f.connect){end();pending={q};connect(f.text)}
   else end({er:`${f.text} Your trip is unchanged.`})}}
 const withDay=(t,a)=>{const i=a.day-1,n=JSON.parse(JSON.stringify(t));n.own={...n.own,[i]:[a.title,...a.stops]};n.late[i]=0;n.cut[i]=a.cheaper?1:n.cut[i];return{n,i}};
-const propose=r=>{lapse(r.n.id);const t=st.trip,d=daysOf(r.n)[r.i],a=cost(t,r.i),b=cost(r.n,r.i);return{p:r.n,c:{i:r.i,t:d[0],s:`About ${rp(b)} / person, ${a===b?'same as now':'now '+rp(a)}`,l:d.slice(1).map(x=>[later(x[0],r.n.late[r.i]),x[1]]),k:d.slice(1).map(x=>STOP[x[1]]).find(Boolean)||''}}};
+const propose=r=>{lapse(r.n.id);const t=st.trip,d=daysOf(r.n)[r.i],a=cost(t,r.i),b=cost(r.n,r.i);return{p:r.n,c:{i:r.i,t:d[0],s:`About ${rp(b)} / person, ${a===b?'same as now':'now '+rp(a)}`,l:d.slice(1).map(x=>[later(x[0],r.n.late[r.i]),x[1]]),k:shots(r.n)[r.i][0][0]}}};
 const decide=(i,yes)=>{const m=log()[i],p=m&&m.p;if(!p||busy)return;m.p=null;m.st=yes?'yes':'no';if(yes){st.trip={...p,bud:st.trip.bud};st.trips={...st.trips,[p.id]:st.trip}}save();const y=$('log').scrollTop;drawTrip();draw();$('log').scrollTop=y;$('live').textContent=DONE[m.st];(coarse?$('log'):$('q')).focus({preventScroll:true});if(yes)seeDay(m.c.i)};
 const seeDay=i=>{const d=document.querySelectorAll('.day')[i];if(d)d.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})};
 
@@ -189,7 +196,7 @@ const qa=(a,o)=>a.map((f,i)=>`<details${i===o?' open':''}><summary>${f[0]}</summ
 function open(html,c){D.className=c||'';$('dc').innerHTML=html;if(!D.open)D.showModal();D.scrollTop=0}
 const faq=()=>open(head('Questions about the AI')+`<p class="s">Ready answers. Reading them never uses a free answer.</p><div>${qa(FAQ,0)}</div>`,'side-p');
 // Every photo of the trip (or of the whole site) with its credit
-function photos(k,all){const t=st.trip,l=all?Object.keys(PX):[...new Set([...GAL[t.id],...daysOf(t).slice(0,t.n).flatMap(d=>d.slice(1).map(s=>STOP[s[1]])).filter(Boolean)])];
+function photos(k,all){const t=st.trip,l=all?Object.keys(PX):[...new Set([...GAL[t.id],...shots(t).flat().map(x=>x[0])])];
  open(head(all?'Photo credits':'Photos of '+P1(t.id).n)+`<div class="grid">${l.map(x=>`<figure data-fig="${x}">${pic(x).replace('<img','<img loading="lazy"')}<figcaption class="s">${credit(x)}</figcaption></figure>`).join('')}</div><p class="s credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Overture Maps. Terrain: Mapzen.</p>`,'wide');
  const f=k&&D.querySelector(`[data-fig="${k}"]`);if(f)D.scrollTop=f.offsetTop-90}
 const ua=navigator.userAgent,safari=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
@@ -220,7 +227,7 @@ function syncLive(){
 // Redraws the bar without losing what the visitor is typing
 const refresh=()=>{draw();if(view!=='trip')return;const q=$('q'),v=q?q.value:'',f=q&&document.activeElement===q;drawTrip();if($('q')){$('q').value=v;if(f)$('q').focus({preventScroll:true})}};
 const ext=n=>open(head('Connect '+n)+`<p>AI Wallet is a free browser extension. It links your ${n} account to this site, and this site never sees your password.</p><ol class="steps"><li>Add AI Wallet to your browser<small>Chrome, Edge, Brave, Opera or Firefox on a computer</small></li><li>Sign in to ${n} inside AI Wallet</li><li>Come back here and allow this site</li></ol>${safari?'<p class="warn">You are using Safari. AI Wallet is not ready for Safari on Mac yet.</p>':''}<button type="button" class="btn" data-acct="${n}">I have added it, connect ${n}</button><button type="button" class="btn" data-back>See the other options</button><p class="s">Design demo. Nothing gets installed.</p>`);
-function done(n,b){b.disabled=true;b.textContent='Connecting';busy=1;setTimeout(()=>{busy=0;if(!D.open)return;st.acct=n;st.left=n==='TensorPass'?5:0;save();const p=pending;pending=null;D.close();draw();
+function done(n,b){const box=D.open;b.disabled=true;b.textContent='Connecting';busy=1;setTimeout(()=>{busy=0;if(box&&!D.open)return;st.acct=n;st.left=n==='TensorPass'?5:0;save();const p=pending;pending=null;if(D.open)D.close();draw();
  talk=1;tell({a:`You're connected with ${n}.`});show();if(p&&p.q)ask(p.q)},900)}
 document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let b;
  if(q('[data-close]')||t===D)D.close();
